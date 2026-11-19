@@ -312,6 +312,10 @@ const BlogDetail = Loadable(
   lazy(() => import('../views/apps/blog/BlogDetail'))
 );
 
+const ChatbotUsage = Loadable(
+  lazy(() => import('../views/Chatbot/ChatbotUsage'))
+);
+
 const Settings = Loadable(
   lazy(() => import('../views/Settings/Settings'))
 );
@@ -388,6 +392,11 @@ const Router = [
           {
             path: '/orders',
             element: <Orders />,
+          },
+
+          {
+            path: '/chatbot-usage',
+            element: <ChatbotUsage />,
           },
 
           {

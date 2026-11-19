@@ -206,6 +206,13 @@ const SidebarContent: MenuItem[] = [
         isPro: false,
       },
       {
+        name: "Chatbot Settings",
+        icon: "solar:chat-round-dots-linear",
+        id: uniqueId(),
+        url: "/chatbot-usage",
+        isPro: false,
+      },
+      {
         name: "Settings",
         icon: "solar:settings-minimalistic-linear",
         id: uniqueId(),
