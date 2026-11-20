@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { SESSION_EXPIRED_KEY } from "../../lib/auth";
 import { Eye, EyeOff, ArrowRight } from "lucide-react";
 import { Link, useNavigate } from "react-router";
 import axios from "axios";
@@ -6,6 +7,13 @@ import { toast } from "sonner";
 
 const AdminLogin = () => {
   const navigate = useNavigate();
+
+  useEffect(() => {
+    if (sessionStorage.getItem(SESSION_EXPIRED_KEY)) {
+      sessionStorage.removeItem(SESSION_EXPIRED_KEY);
+      toast.error("Your session has expired. Please log in again.");
+    }
+  }, []);
 
   const [formData, setFormData] = useState({
     email: "",
@@ -56,9 +64,13 @@ const AdminLogin = () => {
         }
       );
 
-      console.log("Admin login response:", response.data);
+
 
       // Save admin token
+      if (!response.data?.token) {
+        toast.error("Login failed: no token returned");
+        return;
+      }
       localStorage.setItem("adminToken", response.data.token);
 
       // Save admin details
