@@ -20,6 +20,7 @@ interface Banner {
   title: string;
   subtitle?: string;
   image: string;
+  mobileImage?: string;
   buttonText?: string;
   buttonLink?: string;
   category?: Category | null;
@@ -362,7 +363,7 @@ const BannerDetails = () => {
       <CardBox>
 
         <h5 className="mb-5 text-lg font-semibold">
-          Banner Image
+          Desktop Banner Image
         </h5>
 
         <div className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
@@ -374,6 +375,16 @@ const BannerDetails = () => {
           />
 
         </div>
+
+        <h6 className="mb-3 mt-6 text-sm font-semibold">Mobile Banner Image</h6>
+
+        {banner.mobileImage ? (
+          <div className="w-48 overflow-hidden rounded-lg border border-gray-200 bg-gray-50" style={{ aspectRatio: "3 / 4" }}>
+            <img src={banner.mobileImage} alt={`${banner.title} (mobile)`} className="h-full w-full object-cover" />
+          </div>
+        ) : (
+          <p className="text-sm text-gray-500">Not set — phones show the desktop image.</p>
+        )}
 
       </CardBox>
 

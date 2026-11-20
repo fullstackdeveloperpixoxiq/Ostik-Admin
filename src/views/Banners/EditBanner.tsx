@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useNavigate, useParams } from "react-router";
 
 import CardBox from "../../components/shared/CardBox";
+import BannerResponsiveFields from "./BannerResponsiveFields";
 
 interface Category {
   _id: string;
@@ -16,6 +17,9 @@ interface Banner {
   title: string;
   subtitle?: string;
   image: string;
+  mobileImage?: string;
+  imagePosition?: string;
+  mobileImagePosition?: string;
   buttonText?: string;
   buttonLink?: string;
   category?: Category | null;
@@ -67,6 +71,21 @@ const EditBanner = () => {
 
   const [preview, setPreview] =
     useState("");
+
+  const [imagePosition, setImagePosition] =
+    useState("center");
+
+  const [mobileImage, setMobileImage] =
+    useState<File | null>(null);
+
+  const [mobilePreview, setMobilePreview] =
+    useState("");
+
+  const [mobileImagePosition, setMobileImagePosition] =
+    useState("center");
+
+  const [removeMobileImage, setRemoveMobileImage] =
+    useState(false);
 
   // =========================================================
   // FETCH BANNER + CATEGORIES
@@ -174,6 +193,18 @@ const EditBanner = () => {
 
       setPreview(
         foundBanner.image || ""
+      );
+
+      setImagePosition(
+        foundBanner.imagePosition || "center"
+      );
+
+      setMobilePreview(
+        foundBanner.mobileImage || ""
+      );
+
+      setMobileImagePosition(
+        foundBanner.mobileImagePosition || "center"
       );
 
       setCategories(
@@ -304,6 +335,30 @@ const EditBanner = () => {
         "status",
         status
       );
+
+      formData.append(
+        "imagePosition",
+        imagePosition
+      );
+
+      formData.append(
+        "mobileImagePosition",
+        mobileImagePosition
+      );
+
+      if (mobileImage) {
+        formData.append(
+          "mobileImage",
+          mobileImage
+        );
+      }
+
+      if (removeMobileImage && !mobileImage) {
+        formData.append(
+          "removeMobileImage",
+          "true"
+        );
+      }
 
       // Only send image when a new one is selected
       if (image) {
@@ -616,8 +671,13 @@ const EditBanner = () => {
         <CardBox>
 
           <h5 className="mb-5 text-lg font-semibold">
-            Banner Image
+            Desktop Banner Image <span className="text-red-500">*</span>
           </h5>
+
+          <p className="-mt-3 mb-4 text-xs text-gray-500">
+            Recommended 1920 × 600 px.{" "}
+            {"Choose a new file to replace the current image."}
+          </p>
 
           <input
             type="file"
@@ -651,6 +711,28 @@ const EditBanner = () => {
           )}
 
         </CardBox>
+
+
+        {/* RESPONSIVE / MOBILE */}
+
+        <BannerResponsiveFields
+          desktopPreview={preview}
+          imagePosition={imagePosition}
+          onImagePositionChange={setImagePosition}
+          mobilePreview={mobilePreview}
+          onMobileFileChange={(file, url) => {
+            setMobileImage(file);
+            setMobilePreview(url);
+            setRemoveMobileImage(false);
+          }}
+          onRemoveMobile={() => {
+            setMobileImage(null);
+            setMobilePreview("");
+            setRemoveMobileImage(true);
+          }}
+          mobileImagePosition={mobileImagePosition}
+          onMobileImagePositionChange={setMobileImagePosition}
+        />
 
 
         {/* BUTTONS */}

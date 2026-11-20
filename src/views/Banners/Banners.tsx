@@ -19,11 +19,23 @@ interface Category {
   name?: string;
 }
 
+const MobileBadge = ({ banner }: { banner: { mobileImage?: string } }) =>
+  banner.mobileImage ? (
+    <span className="mt-1 inline-block rounded bg-green-100 px-2 py-0.5 text-[11px] font-medium text-green-700">
+      Mobile image set
+    </span>
+  ) : (
+    <span className="mt-1 inline-block rounded bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">
+      Mobile: uses desktop
+    </span>
+  );
+
 interface Banner {
   _id: string;
   title: string;
   subtitle?: string;
   image: string;
+  mobileImage?: string;
   buttonText?: string;
   buttonLink?: string;
   category?: Category | null;
@@ -359,6 +371,8 @@ const Banners = () => {
                               </p>
                             )}
 
+                            <MobileBadge banner={banner} />
+
                           </div>
 
                         </div>
@@ -518,14 +532,32 @@ const Banners = () => {
 
                 {/* IMAGE */}
 
-                <div className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                <div className="flex gap-2">
 
-                  <img
-                    src={banner.image}
-                    alt={banner.title}
-                    className="h-40 w-full object-cover"
-                  />
+                  <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
 
+                    <img
+                      src={banner.image}
+                      alt={banner.title}
+                      className="h-40 w-full object-cover"
+                    />
+
+                  </div>
+
+                  {banner.mobileImage && (
+                    <div className="w-[120px] shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
+                      <img
+                        src={banner.mobileImage}
+                        alt={`${banner.title} (mobile)`}
+                        className="h-40 w-full object-cover"
+                      />
+                    </div>
+                  )}
+
+                </div>
+
+                <div className="mt-2">
+                  <MobileBadge banner={banner} />
                 </div>
 
 

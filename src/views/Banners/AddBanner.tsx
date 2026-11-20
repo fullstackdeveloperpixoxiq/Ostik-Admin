@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { useNavigate } from "react-router";
 
 import CardBox from "../../components/shared/CardBox";
+import BannerResponsiveFields from "./BannerResponsiveFields";
 
 interface Category {
   _id: string;
@@ -42,6 +43,18 @@ const AddBanner = () => {
 
   const [preview, setPreview] =
     useState<string>("");
+
+  const [imagePosition, setImagePosition] =
+    useState("center");
+
+  const [mobileImage, setMobileImage] =
+    useState<File | null>(null);
+
+  const [mobilePreview, setMobilePreview] =
+    useState("");
+
+  const [mobileImagePosition, setMobileImagePosition] =
+    useState("center");
 
   const [categories, setCategories] =
     useState<Category[]>([]);
@@ -181,6 +194,23 @@ const AddBanner = () => {
         "image",
         image
       );
+
+      formData.append(
+        "imagePosition",
+        imagePosition
+      );
+
+      formData.append(
+        "mobileImagePosition",
+        mobileImagePosition
+      );
+
+      if (mobileImage) {
+        formData.append(
+          "mobileImage",
+          mobileImage
+        );
+      }
 
       await axios.post(
         `${import.meta.env.VITE_API_URL}/api/banner/admin`,
@@ -463,8 +493,13 @@ const AddBanner = () => {
         <CardBox>
 
           <h5 className="mb-5 text-lg font-semibold">
-            Banner Image
+            Desktop Banner Image <span className="text-red-500">*</span>
           </h5>
+
+          <p className="-mt-3 mb-4 text-xs text-gray-500">
+            Recommended 1920 × 600 px.{" "}
+            {"Required."}
+          </p>
 
           <div>
 
@@ -503,6 +538,26 @@ const AddBanner = () => {
           )}
 
         </CardBox>
+
+
+        {/* RESPONSIVE / MOBILE */}
+
+        <BannerResponsiveFields
+          desktopPreview={preview}
+          imagePosition={imagePosition}
+          onImagePositionChange={setImagePosition}
+          mobilePreview={mobilePreview}
+          onMobileFileChange={(file, url) => {
+            setMobileImage(file);
+            setMobilePreview(url);
+          }}
+          onRemoveMobile={() => {
+            setMobileImage(null);
+            setMobilePreview("");
+          }}
+          mobileImagePosition={mobileImagePosition}
+          onMobileImagePositionChange={setMobileImagePosition}
+        />
 
 
         {/* BUTTONS */}
