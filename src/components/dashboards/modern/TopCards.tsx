@@ -43,8 +43,6 @@ const TopCards = () => {
           }
         );
 
-        console.log("Dashboard response:", response.data);
-
         setStats((previousStates) => ({
           ...previousStates,
           ...(response.data?.stats || {}),

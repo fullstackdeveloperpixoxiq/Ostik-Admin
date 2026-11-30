@@ -17,6 +17,21 @@ import {
 import { Badge } from "src/components/ui/badge";
 import { Button } from "src/components/ui/button";
 
+// The header mounts this component twice (desktop and mobile layouts): both
+// share one in-flight request instead of sending two identical ones.
+let inflight: Promise<any> | null = null;
+
+const loadNotifications = (url: string, token: string) => {
+  if (!inflight) {
+    inflight = axios
+      .get(url, { headers: { Authorization: `Bearer ${token}` } })
+      .finally(() => {
+        inflight = null;
+      });
+  }
+  return inflight;
+};
+
 interface AdminNotification {
   id: string;
   type: string;
@@ -58,13 +73,9 @@ const Messages = () => {
         return;
       }
 
-      const response = await axios.get(
+      const response = await loadNotifications(
         `${API_URL}/api/admin/notification`,
-        {
-          headers: {
-            Authorization: `Bearer ${token}`,
-          },
-        }
+        token
       );
 
       const notificationData =
