@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -346,7 +347,7 @@ const AddCategory = () => {
 
                 <div className="h-40 w-40 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
                   <img
-                    src={preview}
+                    src={adminImage(preview)}
                     alt="Category preview"
                     className="h-full w-full object-cover"
                   />

@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -350,7 +351,7 @@ const Customers = () => {
 
                             <img
                               src={
-                                customer.profileImage
+                                adminImage(customer.profileImage)
                               }
                               alt={
                                 customer.name

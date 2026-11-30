@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { ArrowLeft } from "lucide-react";
@@ -699,7 +700,7 @@ const EditBanner = () => {
               <div className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
 
                 <img
-                  src={preview}
+                  src={adminImage(preview)}
                   alt="Banner preview"
                   className="max-h-[350px] w-full object-cover"
                 />

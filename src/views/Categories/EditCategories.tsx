@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -481,8 +482,8 @@ const EditCategory = () => {
                 <div className="h-48 w-48 rounded-lg overflow-hidden border border-gray-200 bg-gray-50">
                   <img
                     src={
-                      preview ||
-                      existingImage
+                      adminImage(preview ||
+                      existingImage)
                     }
                     alt={formData.name}
                     className="h-full w-full object-cover"

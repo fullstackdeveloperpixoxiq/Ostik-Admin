@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import CardBox from "../../components/shared/CardBox";
 
 // Where the image stays anchored when the storefront crops it to fit the
@@ -99,7 +100,7 @@ const BannerResponsiveFields = ({
           />
           {mobilePreview && (
             <div className="mt-3 w-28 overflow-hidden rounded border border-gray-200 bg-gray-50">
-              <img src={mobilePreview} alt="Mobile banner preview" className="block h-auto w-full" />
+              <img src={adminImage(mobilePreview)} alt="Mobile banner preview" className="block h-auto w-full" />
             </div>
           )}
           {mobilePreview && onRemoveMobile && (
@@ -125,7 +126,7 @@ const BannerResponsiveFields = ({
                   style={{ aspectRatio: f.ratio }}
                 >
                   <img
-                    src={desktopPreview}
+                    src={adminImage(desktopPreview)}
                     alt=""
                     className="h-full w-full object-cover"
                     style={{ objectPosition: imagePosition }}
@@ -139,7 +140,7 @@ const BannerResponsiveFields = ({
             {phoneSrc && (
               <figure className="w-24">
                 <div className="w-full overflow-hidden rounded border border-gray-200 bg-gray-100">
-                  <img src={phoneSrc} alt="" className="block h-auto w-full" />
+                  <img src={adminImage(phoneSrc)} alt="" className="block h-auto w-full" />
                 </div>
                 <figcaption className="mt-1 text-xs text-gray-500">
                   Mobile (full image)

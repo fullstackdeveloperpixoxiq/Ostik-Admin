@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -333,7 +334,7 @@ const ReturnDetails = () => {
                 {/* Image */}
                 {returnRequest.item?.image ? (
                   <img
-                    src={returnRequest.item.image}
+                    src={adminImage(returnRequest.item.image)}
                     alt={
                       returnRequest.item.name ||
                       "Product"

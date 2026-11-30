@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -535,8 +536,8 @@ const EditCustomer = () => {
 
                   <img
                     src={
-                      preview ||
-                      existingImage
+                      adminImage(preview ||
+                      existingImage)
                     }
                     alt={
                       formData.name

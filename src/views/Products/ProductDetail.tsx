@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -158,7 +159,7 @@ const ProductDetails = () => {
                 className="aspect-square rounded-lg overflow-hidden border"
               >
                 <img
-                  src={image}
+                  src={adminImage(image)}
                   alt={`${product.name} ${index + 1}`}
                   className="h-full w-full object-cover"
                 />

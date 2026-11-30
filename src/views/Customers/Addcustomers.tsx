@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -427,7 +428,7 @@ const AddCustomer = () => {
                 <div className="h-32 w-32 rounded-full overflow-hidden border border-gray-200 bg-gray-50">
 
                   <img
-                    src={preview}
+                    src={adminImage(preview)}
                     alt="Preview"
                     className="h-full w-full object-cover"
                   />

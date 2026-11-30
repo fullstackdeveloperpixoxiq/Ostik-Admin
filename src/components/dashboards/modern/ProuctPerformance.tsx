@@ -1,3 +1,4 @@
+import { adminImage } from "../../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import CardBox from "src/components/shared/CardBox";
@@ -196,7 +197,7 @@ export const ProductPerformance = () => {
 
                             {item.image ? (
                               <img
-                                src={item.image}
+                                src={adminImage(item.image)}
                                 alt={item.productName}
                                 className="h-10 w-10 rounded-lg border border-gray-200 object-cover"
                               />
@@ -300,7 +301,7 @@ export const ProductPerformance = () => {
 
                 {item.image ? (
                   <img
-                    src={item.image}
+                    src={adminImage(item.image)}
                     alt={item.productName}
                     className="h-14 w-14 flex-shrink-0 rounded-lg border object-cover"
                   />

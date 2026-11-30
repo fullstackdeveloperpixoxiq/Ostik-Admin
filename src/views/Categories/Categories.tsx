@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -302,7 +303,7 @@ const Category = () => {
                       <div className="h-12 w-12 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
                         {category.image ? (
                           <img
-                            src={category.image}
+                            src={adminImage(category.image)}
                             alt={category.name}
                             loading="lazy"
                             className="h-full w-full object-cover"

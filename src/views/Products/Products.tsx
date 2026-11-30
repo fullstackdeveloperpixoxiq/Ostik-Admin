@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -360,7 +361,7 @@ const Product = () => {
                         <div className="h-12 w-12 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
                           {productImage ? (
                             <img
-                              src={productImage}
+                              src={adminImage(productImage)}
                               alt={product.name}
                               loading="lazy"
                               className="h-full w-full object-cover"

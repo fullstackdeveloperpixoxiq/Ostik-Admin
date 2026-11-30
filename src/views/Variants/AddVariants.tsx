@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -510,7 +511,7 @@ const AddVariant = () => {
                   >
 
                     <img
-                      src={image}
+                      src={adminImage(image)}
                       alt={`Preview ${index + 1}`}
                       className="h-24 w-24 rounded-lg border border-gray-200 object-cover"
                     />

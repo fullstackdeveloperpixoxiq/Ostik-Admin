@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -214,7 +215,7 @@ const CategoryDetails = () => {
           <div className="aspect-square w-full max-w-md mx-auto rounded-xl overflow-hidden border border-gray-200 bg-gray-50">
             {category.image ? (
               <img
-                src={category.image}
+                src={adminImage(category.image)}
                 alt={category.name}
                 className="h-full w-full object-cover"
               />

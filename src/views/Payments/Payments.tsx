@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Eye } from "lucide-react";
@@ -309,8 +310,8 @@ const Payments = () => {
 
                               <img
                                 src={
-                                  payment.user
-                                    .profileImage
+                                  adminImage(payment.user
+                                    .profileImage)
                                 }
                                 alt={
                                   payment.user
@@ -470,8 +471,8 @@ const Payments = () => {
 
                         <img
                           src={
-                            payment.user
-                              .profileImage
+                            adminImage(payment.user
+                              .profileImage)
                           }
                           alt={
                             payment.user

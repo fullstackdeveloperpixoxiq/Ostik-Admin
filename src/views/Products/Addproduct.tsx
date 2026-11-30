@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -514,7 +515,7 @@ const AddProduct = () => {
                         className="relative aspect-square rounded-lg overflow-hidden border border-gray-200 bg-gray-50"
                       >
                         <img
-                          src={preview}
+                          src={adminImage(preview)}
                           alt={`Preview ${
                             index + 1
                           }`}

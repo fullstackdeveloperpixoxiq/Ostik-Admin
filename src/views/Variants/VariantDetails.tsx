@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -334,7 +335,7 @@ const VariantDetails = () => {
                   className="overflow-hidden rounded-xl border border-gray-200"
                 >
                   <img
-                    src={image}
+                    src={adminImage(image)}
                     alt={`${variant.name} ${
                       index + 1
                     }`}

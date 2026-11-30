@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
@@ -926,7 +927,7 @@ setTrackingNumberForm(
 
                     {item.image ? (
                       <img
-                        src={item.image}
+                        src={adminImage(item.image)}
                         alt={item.name}
                         className="h-full w-full object-contain p-2"
                       />

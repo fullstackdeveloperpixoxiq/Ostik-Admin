@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { Eye, Pencil, Trash2 } from "lucide-react";
@@ -349,7 +350,7 @@ const Banners = () => {
 
                             <img
                               src={
-                                banner.image
+                                adminImage(banner.image)
                               }
                               alt={
                                 banner.title
@@ -537,7 +538,7 @@ const Banners = () => {
                   <div className="min-w-0 flex-1 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
 
                     <img
-                      src={banner.image}
+                      src={adminImage(banner.image)}
                       alt={banner.title}
                       className="h-40 w-full object-cover"
                     />
@@ -547,7 +548,7 @@ const Banners = () => {
                   {banner.mobileImage && (
                     <div className="w-[120px] shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
                       <img
-                        src={banner.mobileImage}
+                        src={adminImage(banner.mobileImage)}
                         alt={`${banner.title} (mobile)`}
                         className="h-40 w-full object-cover"
                       />

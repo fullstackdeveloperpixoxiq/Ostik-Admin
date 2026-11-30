@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -191,7 +192,7 @@ const Variants = () => {
 
                       {variant.images?.[0] ? (
                         <img
-                          src={variant.images[0]}
+                          src={adminImage(variant.images[0])}
                           alt={variant.name}
                           className="h-10 w-10 rounded-lg border border-gray-200 object-cover"
                         />
@@ -352,7 +353,7 @@ const Variants = () => {
 
                 {variant.images?.[0] ? (
                   <img
-                    src={variant.images[0]}
+                    src={adminImage(variant.images[0])}
                     alt={variant.name}
                     className="h-16 w-16 flex-shrink-0 rounded-lg border object-cover"
                   />

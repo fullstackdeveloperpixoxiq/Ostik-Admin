@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -351,7 +352,7 @@ const ReviewDetails = () => {
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-full border border-gray-200 bg-gray-100">
               {review.user?.profileImage ? (
                 <img
-                  src={review.user.profileImage}
+                  src={adminImage(review.user.profileImage)}
                   alt={review.user.name || "Customer"}
                   className="h-full w-full object-cover"
                   onError={(e) => {
@@ -392,7 +393,7 @@ const ReviewDetails = () => {
             <div className="h-16 w-16 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
               {review.product?.images?.[0] ? (
                 <img
-                  src={review.product.images[0]}
+                  src={adminImage(review.product.images[0])}
                   alt={
                     review.product.name ||
                     "Product"
@@ -530,7 +531,7 @@ const ReviewDetails = () => {
                         className="aspect-square overflow-hidden rounded-lg border border-gray-200 bg-gray-50"
                       >
                         <img
-                          src={image}
+                          src={adminImage(image)}
                           alt={`Review image ${
                             index + 1
                           }`}

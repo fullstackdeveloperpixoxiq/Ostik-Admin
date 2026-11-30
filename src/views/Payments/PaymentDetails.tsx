@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { useNavigate, useParams } from "react-router";
@@ -430,7 +431,7 @@ const PaymentDetails = () => {
 
                 <img
                   src={
-                    payment.user.profileImage
+                    adminImage(payment.user.profileImage)
                   }
                   alt={
                     payment.user.name ||
@@ -1006,7 +1007,7 @@ const PaymentDetails = () => {
                         {item.image ? (
 
                           <img
-                            src={item.image}
+                            src={adminImage(item.image)}
                             alt={
                               item.name ||
                               "Product"

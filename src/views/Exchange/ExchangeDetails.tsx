@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import axios from "axios";
@@ -378,7 +379,7 @@ const ExchangeDetails = () => {
 
                 {exchange.item?.image ? (
                   <img
-                    src={exchange.item.image}
+                    src={adminImage(exchange.item.image)}
                     alt={exchange.item.name}
                     className="h-full w-full object-contain p-2"
                   />
@@ -437,8 +438,8 @@ const ExchangeDetails = () => {
                   ?.image ? (
                   <img
                     src={
-                      exchange.exchangeItem
-                        .image
+                      adminImage(exchange.exchangeItem
+                        .image)
                     }
                     alt={
                       exchange.exchangeItem

@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "sonner";
@@ -416,7 +417,7 @@ const handleImageChange = (
                     className="relative h-24 rounded-lg overflow-hidden border"
                   >
                     <img
-                      src={image}
+                      src={adminImage(image)}
                       alt={`Product ${index + 1}`}
                       className="h-full w-full object-cover"
                     />
@@ -461,7 +462,7 @@ const handleImageChange = (
                     className="h-24 rounded-lg overflow-hidden border"
                   >
                     <img
-                      src={preview}
+                      src={adminImage(preview)}
                       alt={`New preview ${index + 1}`}
                       className="h-full w-full object-cover"
                     />

@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import { useEffect, useState } from "react";
 import axios from "axios";
 import {
@@ -369,7 +370,7 @@ const BannerDetails = () => {
         <div className="overflow-hidden rounded-lg border border-gray-200 bg-gray-50">
 
           <img
-            src={banner.image}
+            src={adminImage(banner.image)}
             alt={banner.title}
             className="max-h-[500px] w-full object-cover"
           />
@@ -380,7 +381,7 @@ const BannerDetails = () => {
 
         {banner.mobileImage ? (
           <div className="w-48 overflow-hidden rounded-lg border border-gray-200 bg-gray-50" style={{ aspectRatio: "3 / 4" }}>
-            <img src={banner.mobileImage} alt={`${banner.title} (mobile)`} className="h-full w-full object-cover" />
+            <img src={adminImage(banner.mobileImage)} alt={`${banner.title} (mobile)`} className="h-full w-full object-cover" />
           </div>
         ) : (
           <p className="text-sm text-gray-500">Not set — phones show the desktop image.</p>

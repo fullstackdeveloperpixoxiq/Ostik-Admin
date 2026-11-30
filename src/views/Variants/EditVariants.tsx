@@ -1,3 +1,4 @@
+import { adminImage } from "../../lib/image";
 import {
   ChangeEvent,
   FormEvent,
@@ -563,7 +564,7 @@ const EditVariant = () => {
                   className="relative">
 
                     <img
-                    src={image}
+                    src={adminImage(image)}
                     alt={`${variant.name} ${
                       index + 1
                     }`}
@@ -640,7 +641,7 @@ const EditVariant = () => {
                     >
 
                       <img
-                        src={image}
+                        src={adminImage(image)}
                         alt={`New ${index + 1}`}
                         className="h-24 w-24 rounded-lg border object-cover"
                       />
