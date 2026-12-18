@@ -83,13 +83,6 @@ const SidebarContent: MenuItem[] = [
         isPro: false,
       },
       {
-        name: "Warranty",
-        icon: "solar:shield-check-linear",
-        id: uniqueId(),
-        url: "/warranty",
-        isPro: false,
-      },
-      {
         name: "Products",
         icon: "solar:box-linear",
         id: uniqueId(),
@@ -108,6 +101,13 @@ const SidebarContent: MenuItem[] = [
         icon: "solar:layers-minimalistic-linear",
         id: uniqueId(),
         url: "/categories",
+        isPro: false,
+      },
+      {
+        name: "Inventory",
+        icon: "solar:archive-linear",
+        id: uniqueId(),
+        url: "/inventory",
         isPro: false,
       },
       {
@@ -131,6 +131,20 @@ const SidebarContent: MenuItem[] = [
         url: "/payments",
         isPro: false,
       },
+      {
+        name: "Shipping",
+        icon: "solar:delivery-linear",
+        id: uniqueId(),
+        url: "/shipping",
+        isPro: false,
+      },
+      {
+        name: "Coupons",
+        icon: "solar:ticket-sale-linear",
+        id: uniqueId(),
+        url: "/coupons",
+        isPro: false,
+      },
     ],
   },
 
@@ -145,6 +159,13 @@ const SidebarContent: MenuItem[] = [
         icon: "solar:gallery-wide-linear",
         id: uniqueId(),
         url: "/banners",
+        isPro: false,
+      },
+      {
+        name: "Blog",
+        icon: "solar:document-text-linear",
+        id: uniqueId(),
+        url: "/blog",
         isPro: false,
       },
       {
@@ -177,6 +198,13 @@ const SidebarContent: MenuItem[] = [
   {
     heading: "System",
     children: [
+      {
+        name: "Admin Users",
+        icon: "solar:user-plus-rounded-linear",
+        id: uniqueId(),
+        url: "/admin-users",
+        isPro: false,
+      },
       {
         name: "Chatbot Settings",
         icon: "solar:chat-round-dots-linear",
