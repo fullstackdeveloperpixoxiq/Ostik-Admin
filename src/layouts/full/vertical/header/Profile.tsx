@@ -1,6 +1,8 @@
 'use client';
 
 import { Icon } from '@iconify/react';
+import * as profileData from './data';
+import SimpleBar from 'simplebar-react';
 import { Link, useNavigate } from 'react-router';
 import profileimg from 'src/assets/images/profile/user-1.jpg';
 import {
@@ -11,10 +13,6 @@ import {
   DropdownMenuTrigger,
 } from 'src/components/ui/dropdown-menu';
 import { Button } from 'src/components/ui/button';
-
-const profileLinks = [
-  { title: 'Settings', icon: 'tabler:settings', url: '/settings' },
-];
 
 const Profile = () => {
   const navigate= useNavigate();
@@ -39,7 +37,8 @@ const Profile = () => {
           align="end"
           className="w-screen sm:w-[200px] pb-6 pt-4 rounded-sm"
         >
-            {profileLinks.map((items, index) => (
+          <SimpleBar>
+            {profileData.profileDD.map((items, index) => (
               <DropdownMenuItem
                 key={index}
                 asChild
@@ -62,6 +61,7 @@ const Profile = () => {
                 </Link>
               </DropdownMenuItem>
             ))}
+          </SimpleBar>
 
           <DropdownMenuSeparator className='my-2' />
 
